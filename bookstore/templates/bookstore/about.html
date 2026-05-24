@@ -1,0 +1,48 @@
+{% extends 'bookstore/base.html' %}
+{% block title %}About Us - BookNest{% endblock %}
+
+{% block content %}
+<div style="background:linear-gradient(135deg,var(--primary),#1a2a5e);color:white;padding:50px 0">
+    <div class="container text-center">
+        <h1>About BookNest 📚</h1>
+        <p class="opacity-75 fs-5">Built with Django, Bootstrap & Google Gemini AI</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5 align-items-center mb-5">
+        <div class="col-lg-6">
+            <h2 class="section-title">Our Mission</h2>
+            <p class="text-muted lh-lg">BookNest is an online bookstore built as a full-stack Django project. Our goal is to help readers discover, explore, and purchase books from every genre — all in one place.</p>
+            <p class="text-muted lh-lg">With AI-powered summaries using Google Gemini, users can instantly understand what a book is about before purchasing, making the shopping experience smarter and more enjoyable.</p>
+        </div>
+        <div class="col-lg-6 text-center">
+            <div style="font-size:8rem">📖</div>
+        </div>
+    </div>
+
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="p-4 rounded-3 shadow-sm" style="background:var(--light-bg)">
+                <div style="font-size:2.5rem">🐍</div>
+                <h5 class="mt-3">Python & Django</h5>
+                <p class="small text-muted">Backend powered by Django with ORM, admin panel, sessions, and routing.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 rounded-3 shadow-sm" style="background:var(--light-bg)">
+                <div style="font-size:2.5rem">🎨</div>
+                <h5 class="mt-3">Bootstrap 5</h5>
+                <p class="small text-muted">Fully responsive, mobile-friendly UI built with Bootstrap and custom CSS.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 rounded-3 shadow-sm" style="background:var(--light-bg)">
+                <div style="font-size:2.5rem">🤖</div>
+                <h5 class="mt-3">Google Gemini AI</h5>
+                <p class="small text-muted">AI-powered book summaries using the Gemini API for smart content delivery.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

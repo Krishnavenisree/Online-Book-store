@@ -1,0 +1,154 @@
+{% extends 'bookstore/base.html' %}
+{% block title %}Checkout - BookNest{% endblock %}
+
+{% block content %}
+<div style="background:linear-gradient(135deg,var(--primary),#1a2a5e);color:white;padding:30px 0">
+    <div class="container">
+        <h1 class="mb-1">🔒 Secure Checkout</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'cart' %}" class="text-warning">Cart</a></li>
+                <li class="breadcrumb-item active text-white">Checkout</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Checkout Form -->
+        <div class="col-lg-7">
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Personal Info -->
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white fw-bold py-3">
+                        <i class="fas fa-user me-2 text-primary"></i>Personal Information
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Full Name *</label>
+                            <input type="text" name="full_name" class="form-control" placeholder="e.g. Rahul Sharma" required>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email Address *</label>
+                                <input type="email" name="email" class="form-control" placeholder="you@email.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone Number *</label>
+                                <input type="tel" name="phone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Address -->
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white fw-bold py-3">
+                        <i class="fas fa-map-marker-alt me-2 text-primary"></i>Shipping Address
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Street Address *</label>
+                            <textarea name="address" class="form-control" rows="2"
+                                      placeholder="House/Flat No., Street, Area..." required></textarea>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">City *</label>
+                                <input type="text" name="city" class="form-control" placeholder="e.g. Chennai" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">PIN Code *</label>
+                                <input type="text" name="pincode" class="form-control" placeholder="6-digit PIN" maxlength="6" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment (Dummy) -->
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white fw-bold py-3">
+                        <i class="fas fa-credit-card me-2 text-primary"></i>Payment Method
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info d-flex align-items-center gap-2 mb-3">
+                            <i class="fas fa-info-circle"></i>
+                            <small>This is a <strong>demo checkout</strong>. No real payment is processed.</small>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="payment" value="cod" id="cod" checked>
+                            <label class="form-check-label" for="cod">
+                                <i class="fas fa-money-bill-wave me-2 text-success"></i>Cash on Delivery
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="payment" value="upi" id="upi">
+                            <label class="form-check-label" for="upi">
+                                <i class="fas fa-mobile-alt me-2 text-primary"></i>UPI Payment (Demo)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment" value="card" id="card">
+                            <label class="form-check-label" for="card">
+                                <i class="fas fa-credit-card me-2 text-warning"></i>Credit / Debit Card (Demo)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-accent w-100 py-3 fw-bold fs-5">
+                    <i class="fas fa-check-circle me-2"></i>Place Order — ₹{{ total }}
+                </button>
+            </form>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-3 sticky-top" style="top:80px">
+                <div class="card-header bg-white fw-bold py-3">
+                    <i class="fas fa-receipt me-2 text-primary"></i>Order Summary ({{ cart_items|length }} items)
+                </div>
+                <div class="card-body">
+                    {% for item in cart_items %}
+                    <div class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                        {% if item.book.get_cover %}
+                            <img src="{{ item.book.get_cover }}" style="width:50px;height:62px;object-fit:cover;border-radius:6px" alt="">
+                        {% else %}
+                            <div style="width:50px;height:62px;background:linear-gradient(135deg,var(--primary),#4a6fa5);border-radius:6px;display:flex;align-items:center;justify-content:center">📖</div>
+                        {% endif %}
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold small">{{ item.book.title }}</div>
+                            <div class="text-muted small">by {{ item.book.author }}</div>
+                            <div class="text-muted small">Qty: {{ item.quantity }}</div>
+                        </div>
+                        <div class="fw-bold small">₹{{ item.subtotal }}</div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Subtotal</span><span>₹{{ total }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Shipping</span><span class="text-success">Free 🎉</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Tax (GST)</span><span class="text-muted">Included</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5">
+                        <span>Total</span>
+                        <span class="text-primary">₹{{ total }}</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center small text-muted">
+                    <i class="fas fa-shield-alt me-1 text-success"></i>Safe &amp; Secure Checkout
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

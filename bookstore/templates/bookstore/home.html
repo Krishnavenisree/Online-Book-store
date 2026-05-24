@@ -1,0 +1,157 @@
+{% extends 'bookstore/base.html' %}
+
+{% block title %}BookNest - Discover Your Next Great Read{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <p class="text-warning fw-semibold mb-2"><i class="fas fa-star me-1"></i>Welcome to BookNest</p>
+                <h1 class="hero-title mb-3">Discover Books That <span style="color:var(--accent)">Change Your World</span></h1>
+                <p class="hero-subtitle mb-4">Explore thousands of titles across Fiction, Non-fiction, Tech, Education and more. Get AI-powered summaries for every book!</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{% url 'book_list' %}" class="btn btn-hero">Browse All Books</a>
+                    <a href="{% url 'best_sellers' %}" class="btn btn-outline-light px-4 py-3">⭐ Best Sellers</a>
+                </div>
+                <div class="d-flex gap-4 mt-4">
+                    <div class="text-center"><div class="fw-bold fs-4" style="color:var(--accent)">1000+</div><small class="opacity-75">Books</small></div>
+                    <div class="text-center"><div class="fw-bold fs-4" style="color:var(--accent)">50+</div><small class="opacity-75">Authors</small></div>
+                    <div class="text-center"><div class="fw-bold fs-4" style="color:var(--accent)">20+</div><small class="opacity-75">Categories</small></div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center d-none d-lg-block">
+                <div style="font-size:9rem;filter:drop-shadow(0 10px 30px rgba(0,0,0,.3))">📚</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Strip -->
+{% if categories %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title">Browse by Category</h2>
+        <div class="row g-3">
+            {% for cat in categories %}
+            <div class="col-6 col-md-3 col-lg-2">
+                <a href="{% url 'book_list' %}?category={{ cat.slug }}" class="category-card">
+                    <span class="category-icon">{{ cat.icon }}</span>
+                    <div class="fw-semibold small">{{ cat.name }}</div>
+                    <div class="text-muted" style="font-size:.75rem">{{ cat.books.count }} books</div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Books -->
+{% if featured_books %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">🔥 Featured Books</h2>
+            <a href="{% url 'book_list' %}" class="btn btn-sm btn-outline-secondary">View All →</a>
+        </div>
+        <div class="row g-4">
+            {% for book in featured_books %}
+            {% include 'bookstore/partials/book_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Best Sellers -->
+{% if best_sellers %}
+<section class="py-5" style="background:var(--light-bg)">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">⭐ Best Sellers</h2>
+            <a href="{% url 'best_sellers' %}" class="btn btn-sm btn-outline-secondary">View All →</a>
+        </div>
+        <div class="row g-4">
+            {% for book in best_sellers %}
+            {% include 'bookstore/partials/book_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- New Arrivals -->
+{% if new_arrivals %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">🆕 New Arrivals</h2>
+            <a href="{% url 'new_arrivals' %}" class="btn btn-sm btn-outline-secondary">View All →</a>
+        </div>
+        <div class="row g-4">
+            {% for book in new_arrivals %}
+            {% include 'bookstore/partials/book_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Audiobooks -->
+{% if audiobooks %}
+<section class="py-5" style="background: linear-gradient(135deg, #1a1a2e, #2c3e6b); color: white;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0" style="color:white">🎧 Audiobooks</h2>
+            <a href="{% url 'audiobooks' %}" class="btn btn-sm btn-warning">View All →</a>
+        </div>
+        <div class="row g-4">
+            {% for book in audiobooks %}
+            {% include 'bookstore/partials/book_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Why Choose Us -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title text-center" style="text-align:center !important">Why Choose BookNest?</h2>
+        <div class="row g-4 text-center mt-2">
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background:var(--light-bg)">
+                    <div style="font-size:2.5rem">🤖</div>
+                    <h5 class="mt-3">AI Book Summaries</h5>
+                    <p class="small text-muted">Instantly get AI-powered summaries using Google Gemini before buying.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background:var(--light-bg)">
+                    <div style="font-size:2.5rem">🚚</div>
+                    <h5 class="mt-3">Fast Delivery</h5>
+                    <p class="small text-muted">Quick delivery across India with real-time order tracking.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background:var(--light-bg)">
+                    <div style="font-size:2.5rem">💳</div>
+                    <h5 class="mt-3">Secure Payment</h5>
+                    <p class="small text-muted">Your transactions are safe with our encrypted checkout process.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background:var(--light-bg)">
+                    <div style="font-size:2.5rem">🔄</div>
+                    <h5 class="mt-3">Easy Returns</h5>
+                    <p class="small text-muted">Not satisfied? Return within 7 days, no questions asked.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
